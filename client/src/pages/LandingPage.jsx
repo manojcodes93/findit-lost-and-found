@@ -43,10 +43,13 @@ export default function LandingPage() {
     }, []);
 
     return (
-        <div className="min-h-screen bg-white">
-            <section className="py-20 px-6">
-                <div className="max-w-7xl mx-auto">
-                    <div className="max-w-3xl mb-12">
+        <div className="bg-white">
+
+            {/* Hero Section */}
+            <section className="min-h-[calc(100vh-5rem)] flex items-center px-6 py-16">
+                <div className="max-w-7xl mx-auto w-full">
+                    <div className="max-w-3xl">
+
                         <p className="text-teal-600 font-semibold mb-4">
                             LOST & FOUND COMMUNITY
                         </p>
@@ -67,18 +70,19 @@ export default function LandingPage() {
                         <div className="flex gap-4 mt-8">
                             <Link
                                 to="/browse"
-                                className="bg-teal-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-teal-700"
+                                className="bg-teal-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-teal-700 transition"
                             >
                                 Browse Items
                             </Link>
 
                             <Link
                                 to="/report"
-                                className="border border-gray-300 px-6 py-3 rounded-lg font-medium hover:bg-gray-50"
+                                className="border border-gray-300 px-6 py-3 rounded-lg font-medium hover:bg-gray-50 transition"
                             >
                                 Report an Item
                             </Link>
                         </div>
+
                     </div>
                 </div>
             </section>
@@ -86,6 +90,7 @@ export default function LandingPage() {
             {/* Recently Lost Items */}
             <section className="py-16 bg-gray-50 px-6">
                 <div className="max-w-7xl mx-auto">
+
                     <div className="flex justify-between items-center mb-8">
                         <h2 className="text-3xl font-bold text-slate-900">
                             Recently Lost Items
@@ -93,7 +98,7 @@ export default function LandingPage() {
 
                         <Link
                             to="/browse?type=lost"
-                            className="text-teal-600 font-medium"
+                            className="text-teal-600 font-medium hover:text-teal-700"
                         >
                             View all →
                         </Link>
@@ -112,12 +117,14 @@ export default function LandingPage() {
                             No lost items have been reported yet.
                         </p>
                     )}
+
                 </div>
             </section>
 
             {/* Recently Found Items */}
             <section className="py-16 px-6">
                 <div className="max-w-7xl mx-auto">
+
                     <div className="flex justify-between items-center mb-8">
                         <h2 className="text-3xl font-bold text-slate-900">
                             Recently Found Items
@@ -125,7 +132,7 @@ export default function LandingPage() {
 
                         <Link
                             to="/browse?type=found"
-                            className="text-teal-600 font-medium"
+                            className="text-teal-600 font-medium hover:text-teal-700"
                         >
                             View all →
                         </Link>
@@ -144,12 +151,14 @@ export default function LandingPage() {
                             No found items have been reported yet.
                         </p>
                     )}
+
                 </div>
             </section>
 
             {/* How It Works */}
             <section className="py-16 px-6">
                 <div className="max-w-7xl mx-auto">
+
                     <h2 className="text-3xl font-bold text-slate-900 mb-10">
                         How It Works
                     </h2>
@@ -158,7 +167,7 @@ export default function LandingPage() {
                         {[
                             ['01', 'Report', 'Share details about your lost or found item.'],
                             ['02', 'Search', 'Browse listings to find your belongings.'],
-                            ['03', 'Reconnect', 'Submit a claim and reconnect with your item.']
+                            ['03', 'Reconnect', 'Submit a contact request and reconnect with your item.']
                         ].map(([number, title, description]) => (
                             <div
                                 key={number}
@@ -178,8 +187,10 @@ export default function LandingPage() {
                             </div>
                         ))}
                     </div>
+
                 </div>
             </section>
+
         </div>
     );
 }
