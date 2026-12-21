@@ -72,7 +72,7 @@ Losing something valuable is frustrating, and finding an item without knowing ho
 - Track requests you have sent and received, with their statuses
 - Accept or reject requests on your listings
 
-##How Contact Requests Work
+## How Contact Requests Work
 
 ```mermaid
 flowchart LR
@@ -230,7 +230,7 @@ findit-lost-and-found/
     │   ├── utils/
     │   └── app.js
     ├── uploads/
-    ├── .env
+    ├── .env.example
     └── package.json
 ```
 
@@ -246,15 +246,15 @@ findit-lost-and-found/
 
 ## Manual Test Checklist
 
-- [ ] Register a new account and log in
-- [ ] Stay logged in after a page refresh
-- [ ] Create a lost listing and a found listing
-- [ ] Upload an image and confirm it displays
-- [ ] Browse, search and filter listings
-- [ ] Open an item and verify its details
-- [ ] Submit a contact request
-- [ ] View the request as the listing owner
-- [ ] Accept or reject the request
+- [x] Register a new account and log in
+- [x] Stay logged in after a page refresh
+- [x] Create a lost listing and a found listing
+- [x] Upload an image and confirm it displays
+- [x] Browse, search and filter listings
+- [x] Open an item and verify its details
+- [x] Submit a contact request
+- [x] View the request as the listing owner
+- [x] Accept or reject the request
 
 ## 🗺 Roadmap
 
@@ -266,16 +266,55 @@ The following are not part of the current implementation:
 - [ ] Automated ownership verification
 - [ ] Deployment and production hosting
 
-## AI-Assisted Development
 
-**Code0** was part of the development workflow for this assessment.
+## Code0 – AI-Assisted Development
 
-| Area | Details |
+Code0 was used during the development review process to examine implementation decisions, identify potential issues and improve the reliability of the application. Suggestions were reviewed and tested before being incorporated.
+
+### 1. MongoDB Connectivity Debugging
+
+| Field | Description |
 |---|---|
-| Task | _TODO: where Code0 was used_ |
-| Assistance | _TODO: what it suggested or provided_ |
-| Verification | _TODO: what you reviewed and tested yourself_ |
-| Outcome | _TODO: what ended up in the project_ |
+| Development Task | Investigated MongoDB Atlas connection failures and reviewed the database connection configuration and network access requirements. |
+| Code0 Assistance | Reviewed the MongoDB connection configuration and suggested checks for connection-string validity, network access and database connectivity. |
+| Independent Verification | Checked the MongoDB Atlas IP access list, restarted the backend and verified the connection through the server logs. |
+| Outcome | The missing public IP access entry was identified and added. The backend subsequently connected successfully to MongoDB Atlas. |
+
+### 2. Authentication and Session Debugging
+
+| Field | Description |
+|---|---|
+| Development Task | Reviewed JWT authentication and session persistence across browser refreshes. |
+| Code0 Assistance | Reviewed the authentication flow involving the React AuthContext, API client and backend authentication middleware. |
+| Independent Verification | Tested registration, login, page refresh, logout and access to protected pages without an authenticated session. |
+| Outcome | Confirmed that authenticated sessions persisted across refreshes and protected actions required authentication. |
+
+### 3. Backend API Review
+
+| Field | Description |
+|---|---|
+| Development Task | Reviewed Express controllers and API endpoints for item listings and contact requests. |
+| Code0 Assistance | Examined request validation, authorization checks, database queries and error-handling logic. |
+| Independent Verification | Tested listing creation, item retrieval, contact request submission and request status updates using the application. |
+| Outcome | Verified the main backend workflows and confirmed that listing owners could manage requests associated with their listings. |
+
+### 4. Frontend Integration and Debugging
+
+| Field | Description |
+|---|---|
+| Development Task | Reviewed React components and frontend integration with the backend APIs. |
+| Code0 Assistance | Examined API integration, authentication state handling, item rendering and dashboard data retrieval. |
+| Independent Verification | Navigated through the application, checked browser behaviour and verified that listing and dashboard information appeared correctly. |
+| Outcome | Confirmed that the frontend pages communicated correctly with the backend and displayed the expected application data. |
+
+### 5. Contact Request Workflow
+
+| Field | Description |
+|---|---|
+| Development Task | Reviewed the contact request lifecycle, including submission, ownership authorization and request status management. |
+| Code0 Assistance | Examined the relationship between items, users and contact requests, along with the authorization logic for updating request statuses. |
+| Independent Verification | Used two separate accounts to submit requests, view received requests and test acceptance and rejection by the listing owner. |
+| Outcome | Verified the complete contact request workflow, including request submission and status visibility for both users. |
 
 ---
 
