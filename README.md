@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🔍 FindIt
+# FindIt
 
 **A lost and found management platform that helps people reconnect with their belongings.**
 
@@ -17,34 +17,34 @@
 
 ---
 
-## 📖 Overview
+## Overview
 
 Losing something valuable is frustrating, and finding an item without knowing how to return it can be just as difficult.
 
 **FindIt** brings lost-item reports, found-item listings and contact requests into one place. Users can post listings, search and filter them, and reach the original poster through a structured request workflow. It is built on the **MERN stack**.
 
-## ✨ Features
+## Features
 
-**🔐 Authentication**
+**Authentication**
 - Registration and login with JWT-based authentication
 - Password hashing with bcryptjs
 - Sessions that persist across browser refreshes
 - Protected actions for signed-in users
 
-**📦 Listings**
+**Listings**
 - Create lost or found listings with title, description, category, location and image
 - Edit and delete your own listings
 
-**🔎 Discovery**
+**Discovery**
 - Browse all listings and view item details, including who posted them
 - Search by keyword and filter by **Lost** or **Found**
 
-**📊 Dashboard**
+**Dashboard**
 - View your reported items
 - Track requests you have sent and received, with their statuses
 - Accept or reject requests on your listings
 
-## 🔄 How Contact Requests Work
+##How Contact Requests Work
 
 ```mermaid
 flowchart LR
@@ -57,7 +57,7 @@ flowchart LR
     E --> G[Rejected]
 ```
 
-## 🛠 Tech Stack
+## Tech Stack
 
 | Layer | Technologies |
 |---|---|
@@ -68,7 +68,7 @@ flowchart LR
 | Authentication | JWT, bcryptjs |
 | File uploads | Multer |
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
@@ -108,7 +108,7 @@ NODE_ENV=development
 | `CLIENT_URL` | Frontend origin |
 | `NODE_ENV` | Runtime environment |
 
-> ⚠️ Never commit your `.env` file.
+> Never commit your `.env` file.
 
 Start the server:
 
@@ -129,7 +129,7 @@ npm run dev
 
 Open the URL shown by Vite, usually `http://localhost:5173`.
 
-## 📡 API Reference
+## API Reference
 
 ### Authentication
 
@@ -164,7 +164,7 @@ GET /api/items?type=lost&search=wallet
 | `GET` | `/api/claims/received` | View received requests | Protected |
 | `PATCH` | `/api/claims/:id/status` | Accept or reject a request | Listing owner |
 
-## 🏗 Architecture
+## Architecture
 
 ```mermaid
 flowchart LR
@@ -206,7 +206,7 @@ findit-lost-and-found/
 
 </details>
 
-## 🗄 Database Schema
+## Database Schema
 
 | Model | Fields |
 |---|---|
@@ -214,7 +214,7 @@ findit-lost-and-found/
 | **Item** | `title`, `description`, `category`, `type` (lost/found), `location`, `imageUrl`, `reportedBy` → User, `date` |
 | **Claim** | `item` → Item, `user` → User, `phone`, `email`, `location`, `status` (pending/accepted/rejected), `date` |
 
-## ✅ Manual Test Checklist
+## Manual Test Checklist
 
 - [ ] Register a new account and log in
 - [ ] Stay logged in after a page refresh
@@ -236,7 +236,7 @@ The following are not part of the current implementation:
 - [ ] Automated ownership verification
 - [ ] Deployment and production hosting
 
-## 🤖 AI-Assisted Development
+## AI-Assisted Development
 
 **Code0** was part of the development workflow for this assessment.
 
