@@ -1,3 +1,4 @@
+
 import { Link } from 'react-router-dom';
 
 export const ItemCard = function({ item }) {
@@ -14,6 +15,8 @@ export const ItemCard = function({ item }) {
     const formattedDate = item.date
         ? new Date(item.date).toLocaleDateString()
         : 'Date unavailable';
+
+    const reportedBy = item.reportedBy?.name || 'Community member';
 
     return (
         <Link
@@ -45,6 +48,10 @@ export const ItemCard = function({ item }) {
 
                     <p className="text-sm text-gray-500 line-clamp-2">
                         {item.description || ''}
+                    </p>
+
+                    <p className="text-xs text-gray-500 mt-3">
+                        Reported by: <span className="font-semibold text-slate-700">{reportedBy}</span>
                     </p>
                 </div>
 

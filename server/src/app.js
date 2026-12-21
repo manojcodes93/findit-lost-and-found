@@ -1,4 +1,3 @@
-
 const express = require('express');
 const dotenv = require('dotenv');
 const mongoose = require('mongoose');
@@ -34,7 +33,11 @@ app.use((req, res) => {
     });
 });
 
-async function startServer() {
+app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+});
+
+async function connectDatabase() {
     try {
         if (!process.env.MONGO_URI) {
             throw new Error('MONGO_URI is missing from .env');
@@ -46,16 +49,11 @@ async function startServer() {
 
         console.log('MongoDB connected successfully');
 
-        app.listen(PORT, () => {
-            console.log(`Server running on port ${PORT}`);
-        });
-
     } catch (error) {
-        console.error('Server startup failed:', error.message);
-        process.exit(1);
+        console.error('MongoDB connection failed:', error.message);
     }
 }
 
-startServer();
+connectDatabase();
 
 module.exports = app;

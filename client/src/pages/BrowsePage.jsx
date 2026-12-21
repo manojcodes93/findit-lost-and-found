@@ -1,11 +1,15 @@
 
 import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { getItems } from '../services/api.js';
 
 export const BrowsePage = () => {
+    const [searchParams] = useSearchParams();
+
     const [search, setSearch] = useState('');
-    const [typeFilter, setTypeFilter] = useState('');
+    const [typeFilter, setTypeFilter] = useState(
+        searchParams.get('type') || ''
+    );
     const [items, setItems] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');

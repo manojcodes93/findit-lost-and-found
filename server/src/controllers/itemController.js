@@ -16,7 +16,7 @@ exports.getItems = async function(req, res) {
             ];
         }
 
-        var items = await Item.find(filter).sort({ date: -1 });
+        var items = await Item.find(filter).populate('reportedBy', 'name').sort({ date: -1 });
         res.json(items);
     } catch (error) {
         res.status(500).json({ message: error.message });

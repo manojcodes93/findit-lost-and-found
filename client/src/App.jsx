@@ -34,11 +34,7 @@ export default function App() {
 
                     <Route
                         path="/browse"
-                        element={
-                            <ProtectedRoute>
-                                <BrowsePage />
-                            </ProtectedRoute>
-                        }
+                        element={<BrowsePage />}
                     />
 
                     <Route

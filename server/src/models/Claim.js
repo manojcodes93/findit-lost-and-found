@@ -1,21 +1,37 @@
+
 var mongoose = require('mongoose');
 
 var ClaimSchema = new mongoose.Schema({
     item: {
         type: mongoose.Schema.Types.ObjectId,
-        ref: 'Item'
+        ref: 'Item',
+        required: true
     },
     user: {
         type: mongoose.Schema.Types.ObjectId,
-        ref: 'User'
+        ref: 'User',
+        required: true
+    },
+    phone: {
+        type: String,
+        required: true,
+        trim: true
+    },
+    email: {
+        type: String,
+        required: true,
+        trim: true,
+        lowercase: true
+    },
+    location: {
+        type: String,
+        required: true,
+        trim: true
     },
     status: {
         type: String,
         enum: ['pending', 'accepted', 'rejected'],
         default: 'pending'
-    },
-    message: {
-        type: String
     },
     date: {
         type: Date,

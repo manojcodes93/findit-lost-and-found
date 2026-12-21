@@ -1,14 +1,25 @@
 
 import { useEffect, useState } from 'react';
-import { useParams, Link } from 'react-router-dom';
-import { getItemById } from '../services/api.js';
+import { useParams, Link, useNavigate } from 'react-router-dom';
+import { getItemById, submitClaim } from '../services/api.js';
+import { useAuth } from '../context/AuthContext.jsx';
 
 export const ItemDetailPage = () => {
     const { id } = useParams();
+    const navigate = useNavigate();
+    const { user } = useAuth();
 
     const [item, setItem] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
+
+    const [showForm, setShowForm] = useState(false);
+    const [phone, setPhone] = useState('');
+    const [email, setEmail] = useState(user?.email || '');
+    const [location, setLocation] = useState('');
+    const [submitting, setSubmitting] = useState(false);
+    const [formError, setFormError] = useState('');
+    const [success, setSuccess] = useState('');
 
     useEffect(() => {
         const fetchItem = async () => {
@@ -27,6 +38,38 @@ export const ItemDetailPage = () => {
         fetchItem();
     }, [id]);
 
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+
+        if (!user) {
+            navigate('/auth');
+            return;
+        }
+
+        try {
+            setSubmitting(true);
+            setFormError('');
+            setSuccess('');
+
+            await submitClaim(id, {
+                phone,
+                email,
+                location
+            });
+
+            setSuccess('Your contact details have been sent to the item owner.');
+            setShowForm(false);
+
+        } catch (err) {
+            setFormError(
+                err.response?.data?.message ||
+                'Unable to submit your request.'
+            );
+        } finally {
+            setSubmitting(false);
+        }
+    };
+
     if (loading) {
         return <div className="p-12 text-center">Loading item...</div>;
     }
@@ -41,6 +84,11 @@ export const ItemDetailPage = () => {
             </div>
         );
     }
+
+    const isOwner = user && (
+        user._id === item.reportedBy?._id ||
+        user._id === item.reportedBy
+    );
 
     return (
         <div className="bg-gray-50 min-h-screen py-12">
@@ -108,6 +156,106 @@ export const ItemDetailPage = () => {
                                 </p>
                             </div>
                         </div>
+
+                        {!isOwner && (
+                            <div className="mt-8 border-t pt-6">
+                                {success && (
+                                    <p className="text-green-700 bg-green-50 p-3 rounded-lg mb-4">
+                                        {success}
+                                    </p>
+                                )}
+
+                                {!showForm ? (
+                                    <button
+                                        onClick={() => {
+                                            if (!user) {
+                                                navigate('/auth');
+                                                return;
+                                            }
+                                            setEmail(user.email || '');
+                                            setShowForm(true);
+                                        }}
+                                        className="w-full bg-teal-600 text-white py-3 rounded-lg font-semibold hover:bg-teal-700"
+                                    >
+                                        {item.type === 'lost'
+                                            ? 'I Found This Item'
+                                            : 'This Is My Item'}
+                                    </button>
+                                ) : (
+                                    <form onSubmit={handleSubmit} className="space-y-4">
+                                        <h2 className="text-xl font-bold text-slate-900">
+                                            Submit Your Contact Details
+                                        </h2>
+
+                                        <div>
+                                            <label className="block text-sm font-medium mb-1">
+                                                Contact Number
+                                            </label>
+                                            <input
+                                                type="tel"
+                                                required
+                                                value={phone}
+                                                onChange={(e) => setPhone(e.target.value)}
+                                                className="w-full border rounded-lg px-4 py-3"
+                                                placeholder="Enter your phone number"
+                                            />
+                                        </div>
+
+                                        <div>
+                                            <label className="block text-sm font-medium mb-1">
+                                                Email Address
+                                            </label>
+                                            <input
+                                                type="email"
+                                                required
+                                                value={email}
+                                                onChange={(e) => setEmail(e.target.value)}
+                                                className="w-full border rounded-lg px-4 py-3"
+                                                placeholder="Enter your email"
+                                            />
+                                        </div>
+
+                                        <div>
+                                            <label className="block text-sm font-medium mb-1">
+                                                Location
+                                            </label>
+                                            <input
+                                                type="text"
+                                                required
+                                                value={location}
+                                                onChange={(e) => setLocation(e.target.value)}
+                                                className="w-full border rounded-lg px-4 py-3"
+                                                placeholder="Enter your current location"
+                                            />
+                                        </div>
+
+                                        {formError && (
+                                            <p className="text-red-600 text-sm">
+                                                {formError}
+                                            </p>
+                                        )}
+
+                                        <div className="flex gap-3">
+                                            <button
+                                                type="submit"
+                                                disabled={submitting}
+                                                className="flex-1 bg-teal-600 text-white py-3 rounded-lg font-semibold disabled:opacity-50"
+                                            >
+                                                {submitting ? 'Submitting...' : 'Submit Details'}
+                                            </button>
+
+                                            <button
+                                                type="button"
+                                                onClick={() => setShowForm(false)}
+                                                className="px-5 border rounded-lg"
+                                            >
+                                                Cancel
+                                            </button>
+                                        </div>
+                                    </form>
+                                )}
+                            </div>
+                        )}
                     </div>
                 </div>
             </div>

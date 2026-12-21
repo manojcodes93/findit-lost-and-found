@@ -2,10 +2,18 @@
 var Claim = require('../models/Claim.js');
 var Item = require('../models/Item.js');
 
-// Submit a claim
+// Submit a contact request
 exports.createClaim = async function(req, res) {
     try {
-        var item = await Item.findById(req.body.itemId);
+        var { itemId, phone, email, location } = req.body;
+
+        if (!itemId || !phone || !email || !location) {
+            return res.status(400).json({
+                message: 'All contact fields are required'
+            });
+        }
+
+        var item = await Item.findById(itemId);
 
         if (!item) {
             return res.status(404).json({
@@ -13,25 +21,25 @@ exports.createClaim = async function(req, res) {
             });
         }
 
-        if (item.type !== 'found') {
-            return res.status(400).json({
-                message: 'Claims can only be submitted for found items'
-            });
-        }
-
         if (item.reportedBy.toString() === req.user.id) {
             return res.status(400).json({
-                message: 'You cannot claim your own item'
+                message: 'You cannot submit a request for your own item'
             });
         }
 
         var claim = await Claim.create({
             item: item._id,
             user: req.user.id,
-            message: req.body.message
+            phone,
+            email,
+            location
         });
 
-        res.status(201).json(claim);
+        res.status(201).json({
+            message: 'Contact request submitted successfully',
+            claim
+        });
+
     } catch (error) {
         res.status(400).json({
             message: error.message
@@ -39,7 +47,7 @@ exports.createClaim = async function(req, res) {
     }
 };
 
-// Claims received by the logged-in user
+// Requests received by the logged-in user
 exports.getReceivedClaims = async function(req, res) {
     try {
         var items = await Item.find({
@@ -53,11 +61,12 @@ exports.getReceivedClaims = async function(req, res) {
         var claims = await Claim.find({
             item: { $in: itemIds }
         })
-        .populate('item', 'title type')
-        .populate('user', 'name email')
+        .populate('item', 'title type location')
+        .populate('user', 'name')
         .sort({ date: -1 });
 
         res.json(claims);
+
     } catch (error) {
         res.status(500).json({
             message: error.message
@@ -65,7 +74,7 @@ exports.getReceivedClaims = async function(req, res) {
     }
 };
 
-// Claims submitted by the logged-in user
+// Requests submitted by the logged-in user
 exports.getMyClaims = async function(req, res) {
     try {
         var claims = await Claim.find({
@@ -75,6 +84,7 @@ exports.getMyClaims = async function(req, res) {
         .sort({ date: -1 });
 
         res.json(claims);
+
     } catch (error) {
         res.status(500).json({
             message: error.message
@@ -82,12 +92,12 @@ exports.getMyClaims = async function(req, res) {
     }
 };
 
-// Accept or reject a claim
+// Accept or reject a request
 exports.updateClaimStatus = async function(req, res) {
     try {
         if (!['accepted', 'rejected'].includes(req.body.status)) {
             return res.status(400).json({
-                message: 'Invalid claim status'
+                message: 'Invalid request status'
             });
         }
 
@@ -95,7 +105,7 @@ exports.updateClaimStatus = async function(req, res) {
 
         if (!claim) {
             return res.status(404).json({
-                message: 'Claim not found'
+                message: 'Request not found'
             });
         }
 
@@ -106,7 +116,7 @@ exports.updateClaimStatus = async function(req, res) {
 
         if (!item) {
             return res.status(403).json({
-                message: 'You cannot update this claim'
+                message: 'You cannot update this request'
             });
         }
 
@@ -114,6 +124,7 @@ exports.updateClaimStatus = async function(req, res) {
         await claim.save();
 
         res.json(claim);
+
     } catch (error) {
         res.status(500).json({
             message: error.message

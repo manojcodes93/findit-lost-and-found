@@ -48,8 +48,11 @@ export const updateItem = (id, itemData) =>
 export const deleteItem = (id) =>
     api.delete(`/api/items/${id}`).then(res => res.data);
 
-export const submitClaim = (itemId, message) =>
-    api.post('/api/claims', { itemId, message }).then(res => res.data);
+export const submitClaim = (itemId, contactDetails) =>
+    api.post('/api/claims', {
+        itemId,
+        ...contactDetails
+    }).then(res => res.data);
 
 export const getMyClaims = () =>
     api.get('/api/claims/my').then(res => res.data);

@@ -56,7 +56,9 @@ export function Dashboard() {
     if (authLoading || loading) {
         return (
             <div className="min-h-[60vh] flex items-center justify-center">
-                <p className="text-gray-500">Loading your dashboard...</p>
+                <p className="text-gray-500">
+                    Loading your dashboard...
+                </p>
             </div>
         );
     }
@@ -78,14 +80,14 @@ export function Dashboard() {
             description: 'Items you have reported'
         },
         {
-            title: 'Claims Received',
+            title: 'Contact Requests Received',
             value: receivedClaims.length,
-            description: 'People claiming your items'
+            description: 'People responding to your listings'
         },
         {
-            title: 'Claims Submitted',
+            title: 'Requests Submitted',
             value: submittedClaims.length,
-            description: 'Claims you have submitted'
+            description: 'Requests you have submitted'
         }
     ];
 
@@ -119,14 +121,17 @@ export function Dashboard() {
         <div className="bg-gray-50 min-h-screen">
             <div className="max-w-7xl mx-auto px-6 py-12">
 
+                {/* Header */}
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5 mb-10">
                     <div>
                         <p className="text-teal-600 font-semibold text-sm mb-2">
                             YOUR ACCOUNT
                         </p>
+
                         <h1 className="text-3xl font-bold text-slate-900">
                             Welcome back, {user?.name}
                         </h1>
+
                         <p className="text-gray-500 mt-2">
                             Here's an overview of your FindIt activity.
                         </p>
@@ -168,6 +173,7 @@ export function Dashboard() {
                         <h2 className="text-xl font-bold text-slate-900">
                             My Reported Items
                         </h2>
+
                         <Link
                             to="/browse"
                             className="text-teal-600 font-semibold text-sm hover:underline"
@@ -181,6 +187,7 @@ export function Dashboard() {
                             <p className="text-gray-500">
                                 You haven't reported any items yet.
                             </p>
+
                             <Link
                                 to="/report"
                                 className="inline-block mt-4 text-teal-600 font-semibold hover:underline"
@@ -237,37 +244,83 @@ export function Dashboard() {
                     )}
                 </section>
 
-                {/* Received Claims */}
+                {/* Received Contact Requests */}
                 <section className="mb-12">
                     <h2 className="text-xl font-bold text-slate-900 mb-5">
-                        Claims Received
+                        Contact Requests Received
                     </h2>
 
                     <div className="bg-white border border-gray-100 rounded-2xl overflow-hidden">
                         {receivedClaims.length === 0 ? (
                             <p className="p-8 text-center text-gray-500">
-                                No claims received yet.
+                                No contact requests received yet.
                             </p>
                         ) : (
                             <div className="divide-y divide-gray-100">
                                 {receivedClaims.map(claim => (
-                                    <div
-                                        key={claim._id}
-                                        className="p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
-                                    >
-                                        <div>
-                                            <h3 className="font-semibold text-slate-900">
-                                                {claim.item?.title || 'Item'}
-                                            </h3>
-                                            <p className="text-sm text-gray-500 mt-1">
-                                                Claimed by {claim.user?.name || 'User'}
-                                            </p>
-                                            <p className="text-xs text-gray-400 mt-1">
-                                                {formatDate(claim.date)}
-                                            </p>
+                                    <div key={claim._id} className="p-6">
+
+                                        <div className="flex flex-col sm:flex-row sm:justify-between gap-3">
+                                            <div>
+                                                <h3 className="font-bold text-lg text-slate-900">
+                                                    {claim.item?.title || 'Item'}
+                                                </h3>
+
+                                                <p className="text-sm text-gray-500 mt-1">
+                                                    {claim.item?.type === 'lost'
+                                                        ? 'Someone found your lost item'
+                                                        : 'Someone believes this is their item'}
+                                                </p>
+
+                                                <p className="text-sm text-gray-500 mt-2">
+                                                    Submitted by: {claim.user?.name || 'User'}
+                                                </p>
+
+                                                <p className="text-xs text-gray-400 mt-1">
+                                                    {formatDate(claim.date)}
+                                                </p>
+                                            </div>
+
+                                            <StatusBadge status={claim.status} />
                                         </div>
 
-                                        <StatusBadge status={claim.status} />
+                                        <div className="mt-5 bg-gray-50 rounded-xl p-4 space-y-3">
+                                            <div>
+                                                <p className="text-xs text-gray-400">
+                                                    Contact Number
+                                                </p>
+
+                                                <a
+                                                    href={`tel:${claim.phone}`}
+                                                    className="font-medium text-teal-600 hover:underline"
+                                                >
+                                                    {claim.phone || 'Not provided'}
+                                                </a>
+                                            </div>
+
+                                            <div>
+                                                <p className="text-xs text-gray-400">
+                                                    Email Address
+                                                </p>
+
+                                                <a
+                                                    href={`mailto:${claim.email}`}
+                                                    className="font-medium text-teal-600 hover:underline"
+                                                >
+                                                    {claim.email || 'Not provided'}
+                                                </a>
+                                            </div>
+
+                                            <div>
+                                                <p className="text-xs text-gray-400">
+                                                    Location
+                                                </p>
+
+                                                <p className="font-medium text-slate-800">
+                                                    {claim.location || 'Not provided'}
+                                                </p>
+                                            </div>
+                                        </div>
                                     </div>
                                 ))}
                             </div>
@@ -275,16 +328,16 @@ export function Dashboard() {
                     </div>
                 </section>
 
-                {/* Submitted Claims */}
+                {/* Submitted Requests */}
                 <section>
                     <h2 className="text-xl font-bold text-slate-900 mb-5">
-                        Claims Submitted
+                        Contact Requests Submitted
                     </h2>
 
                     <div className="bg-white border border-gray-100 rounded-2xl overflow-hidden">
                         {submittedClaims.length === 0 ? (
                             <p className="p-8 text-center text-gray-500">
-                                You haven't submitted any claims yet.
+                                You haven't submitted any contact requests yet.
                             </p>
                         ) : (
                             <div className="divide-y divide-gray-100">
@@ -297,6 +350,7 @@ export function Dashboard() {
                                             <h3 className="font-semibold text-slate-900">
                                                 {claim.item?.title || 'Item'}
                                             </h3>
+
                                             <p className="text-xs text-gray-400 mt-1">
                                                 {formatDate(claim.date)}
                                             </p>

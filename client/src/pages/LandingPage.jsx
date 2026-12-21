@@ -1,21 +1,36 @@
-
 import { Link } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import { ItemCard } from '../components/ItemCard.jsx';
 import api from '../services/api.js';
 
 export default function LandingPage() {
-    const [items, setItems] = useState([]);
+    const [lostItems, setLostItems] = useState([]);
+    const [foundItems, setFoundItems] = useState([]);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
         async function fetchItems() {
             try {
-                const response = await api.get('/api/items', {
-                params: { type: 'found' }
-                });
-                
-                setItems(Array.isArray(response.data) ? response.data : []);
+                const [lostResponse, foundResponse] = await Promise.all([
+                    api.get('/api/items', {
+                        params: { type: 'lost' }
+                    }),
+                    api.get('/api/items', {
+                        params: { type: 'found' }
+                    })
+                ]);
+
+                setLostItems(
+                    Array.isArray(lostResponse.data)
+                        ? lostResponse.data.slice(0, 2)
+                        : []
+                );
+
+                setFoundItems(
+                    Array.isArray(foundResponse.data)
+                        ? foundResponse.data.slice(0, 2)
+                        : []
+                );
 
             } catch (error) {
                 console.error('Failed to fetch items:', error);
@@ -68,23 +83,59 @@ export default function LandingPage() {
                 </div>
             </section>
 
+            {/* Recently Lost Items */}
             <section className="py-16 bg-gray-50 px-6">
                 <div className="max-w-7xl mx-auto">
                     <div className="flex justify-between items-center mb-8">
                         <h2 className="text-3xl font-bold text-slate-900">
-                            Recently Found Items
+                            Recently Lost Items
                         </h2>
 
-                        <Link to="/browse" className="text-teal-600">
+                        <Link
+                            to="/browse?type=lost"
+                            className="text-teal-600 font-medium"
+                        >
                             View all →
                         </Link>
                     </div>
 
                     {loading ? (
                         <p>Loading items...</p>
-                    ) : items.length > 0 ? (
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                            {items.slice(0, 6).map(item => (
+                    ) : lostItems.length > 0 ? (
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            {lostItems.map(item => (
+                                <ItemCard key={item._id} item={item} />
+                            ))}
+                        </div>
+                    ) : (
+                        <p className="text-gray-500">
+                            No lost items have been reported yet.
+                        </p>
+                    )}
+                </div>
+            </section>
+
+            {/* Recently Found Items */}
+            <section className="py-16 px-6">
+                <div className="max-w-7xl mx-auto">
+                    <div className="flex justify-between items-center mb-8">
+                        <h2 className="text-3xl font-bold text-slate-900">
+                            Recently Found Items
+                        </h2>
+
+                        <Link
+                            to="/browse?type=found"
+                            className="text-teal-600 font-medium"
+                        >
+                            View all →
+                        </Link>
+                    </div>
+
+                    {loading ? (
+                        <p>Loading items...</p>
+                    ) : foundItems.length > 0 ? (
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            {foundItems.map(item => (
                                 <ItemCard key={item._id} item={item} />
                             ))}
                         </div>
@@ -96,6 +147,7 @@ export default function LandingPage() {
                 </div>
             </section>
 
+            {/* How It Works */}
             <section className="py-16 px-6">
                 <div className="max-w-7xl mx-auto">
                     <h2 className="text-3xl font-bold text-slate-900 mb-10">
@@ -108,13 +160,18 @@ export default function LandingPage() {
                             ['02', 'Search', 'Browse listings to find your belongings.'],
                             ['03', 'Reconnect', 'Submit a claim and reconnect with your item.']
                         ].map(([number, title, description]) => (
-                            <div key={number} className="p-6 border border-gray-200 rounded-xl">
+                            <div
+                                key={number}
+                                className="p-6 border border-gray-200 rounded-xl"
+                            >
                                 <p className="text-teal-600 text-xl font-bold mb-4">
                                     {number}
                                 </p>
+
                                 <h3 className="text-xl font-semibold mb-2">
                                     {title}
                                 </h3>
+
                                 <p className="text-gray-600">
                                     {description}
                                 </p>
