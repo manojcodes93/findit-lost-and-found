@@ -23,6 +23,34 @@ Losing something valuable is frustrating, and finding an item without knowing ho
 
 **FindIt** brings lost-item reports, found-item listings and contact requests into one place. Users can post listings, search and filter them, and reach the original poster through a structured request workflow. It is built on the **MERN stack**.
 
+
+## Screenshots
+
+### Landing Page
+![FindIt Landing Page](screenshots/landing.png)
+
+### Landing Page (Scrolled)
+![Landing Page Scrolled](screenshots/landing-scrolled.png)
+
+### Browse Listings
+![Browse Items](screenshots/browse.png)
+
+### Report an Item
+![Report Item](screenshots/report-item.png)
+
+### Login Page
+![Login Page](screenshots/login.png)
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Contact Requests
+![Contact Requests](screenshots/contact-requests.png)
+
+### Requesting a Found Item
+![Requesting Found Item](screenshots/requesting-found.png)
+
+
 ## Features
 
 **Authentication**
@@ -57,6 +85,7 @@ flowchart LR
     E --> G[Rejected]
 ```
 
+
 ## Tech Stack
 
 | Layer | Technologies |
@@ -67,6 +96,7 @@ flowchart LR
 | Database | MongoDB Atlas, Mongoose |
 | Authentication | JWT, bcryptjs |
 | File uploads | Multer |
+
 
 ## Getting Started
 
