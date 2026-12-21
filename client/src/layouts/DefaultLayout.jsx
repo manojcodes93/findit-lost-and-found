@@ -1,5 +1,4 @@
-
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 
 export function Container({ children }) {
@@ -10,6 +9,13 @@ export function Container({ children }) {
         logout();
         navigate('/');
     };
+
+    const navClass = ({ isActive }) =>
+        `font-medium transition px-3 py-2 rounded-lg ${
+            isActive
+                ? 'bg-teal-50 text-teal-700'
+                : 'text-gray-600 hover:text-teal-600 hover:bg-gray-50'
+        }`;
 
     return (
         <div className="min-h-screen flex flex-col bg-white">
@@ -29,35 +35,36 @@ export function Container({ children }) {
                     </Link>
 
                     {/* Navigation */}
-                    <div className="hidden md:flex items-center gap-8">
-                        <Link
+                    <div className="hidden md:flex items-center gap-4">
+                        <NavLink
                             to="/"
-                            className="text-gray-600 hover:text-teal-600 font-medium transition"
+                            end
+                            className={navClass}
                         >
                             Home
-                        </Link>
+                        </NavLink>
 
-                        <Link
+                        <NavLink
                             to="/browse"
-                            className="text-gray-600 hover:text-teal-600 font-medium transition"
+                            className={navClass}
                         >
                             Browse Items
-                        </Link>
+                        </NavLink>
 
-                        <Link
+                        <NavLink
                             to="/report"
-                            className="text-gray-600 hover:text-teal-600 font-medium transition"
+                            className={navClass}
                         >
                             Report Item
-                        </Link>
+                        </NavLink>
 
                         {user && (
-                            <Link
+                            <NavLink
                                 to="/dashboard"
-                                className="text-gray-600 hover:text-teal-600 font-medium transition"
+                                className={navClass}
                             >
                                 Dashboard
-                            </Link>
+                            </NavLink>
                         )}
                     </div>
 
