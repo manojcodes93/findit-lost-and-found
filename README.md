@@ -1,224 +1,258 @@
-# FindIt - Lost & Found Management Platform
+<div align="center">
 
-## Project Description
+# 🔍 FindIt
 
-FindIt is a full-stack web application that allows people to report lost belongings, publish found-item listings, search for items, and submit ownership claims. The platform connects people who have lost items with those who have found them, facilitating the recovery process through a simple and elegant interface.
+**A lost and found management platform that helps people reconnect with their belongings.**
 
-## Problem Statement
+![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)
+![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?logo=tailwindcss&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-339933?logo=nodedotjs&logoColor=white)
+![Express](https://img.shields.io/badge/Express-000000?logo=express&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-47A248?logo=mongodb&logoColor=white)
 
-Lost and found items are often mismanaged, with no centralized system to connect owners with finders. People who lose belongings have no efficient way to report and search for their items, and people who find items have no platform to publish and manage found listings. This creates unnecessary loss and frustration for individuals and communities.
+[Features](#-features) • [Getting Started](#-getting-started) • [API](#-api-reference) • [Architecture](#-architecture) • [Roadmap](#-roadmap)
 
-## Features
+</div>
 
-### Core Workflows
+---
 
-1. **User Registration & Authentication**: Users can register and log in with secure password hashing (bcryptjs) and JWT authentication.
+## 📖 Overview
 
-2. **Report Lost/Found Items**: Authenticated users can report items with title, description, category, type (lost/found), location, and optional image URL.
+Losing something valuable is frustrating, and finding an item without knowing how to return it can be just as difficult.
 
-3. **Browse & Search Items**: Everyone can browse available listings with search by title, and filter by type (lost/found) and category.
+**FindIt** brings lost-item reports, found-item listings and contact requests into one place. Users can post listings, search and filter them, and reach the original poster through a structured request workflow. It is built on the **MERN stack**.
 
-4. **Item Details Page**: View detailed information about any item including reporter information and claim functionality for found items.
+## ✨ Features
 
-5. **Claim Submission**: Authenticated users can submit claims on found items, explaining why the item belongs to them.
+**🔐 Authentication**
+- Registration and login with JWT-based authentication
+- Password hashing with bcryptjs
+- Sessions that persist across browser refreshes
+- Protected actions for signed-in users
 
-6. **Claim Management**: Found item owners can view incoming claims and accept or reject them. Accepted claims automatically mark the associated item as resolved.
+**📦 Listings**
+- Create lost or found listings with title, description, category, location and image
+- Edit and delete your own listings
 
-7. **Dashboard**: Users can view their reported items, track claim status, and manage their listings (edit/delete).
+**🔎 Discovery**
+- Browse all listings and view item details, including who posted them
+- Search by keyword and filter by **Lost** or **Found**
 
-### Technical Features
+**📊 Dashboard**
+- View your reported items
+- Track requests you have sent and received, with their statuses
+- Accept or reject requests on your listings
 
-- **Secure Authentication**: Passwords hashed with bcryptjs, JWT tokens for session management
-- **Input Validation**: Comprehensive validation on all API endpoints
-- **Authorization**: Only item owners can edit/delete their reports; only found item owners can manage claims
-- **Duplicate Prevention**: Prevents duplicate pending claims from the same user
-- **Item Resolution**: Accepted claims automatically mark items as resolved
-- **Search & Filtering**: Search by title, filter by type and category
+## 🔄 How Contact Requests Work
 
-## Technology Stack
+```mermaid
+flowchart LR
+    A[Listing] -->|Lost item| B[I Found This Item]
+    A -->|Found item| C[This Is My Item]
+    B --> D[Submit phone, email, location]
+    C --> D
+    D --> E[Owner reviews in dashboard]
+    E --> F[Accepted]
+    E --> G[Rejected]
+```
 
-- **Frontend**: React.js, Vite, React Router, Axios, Lucide React, Tailwind CSS
-- **Backend**: Node.js, Express.js, MongoDB, Mongoose
-- **Authentication**: JWT, bcryptjs
-- **Database**: MongoDB
+## 🛠 Tech Stack
 
-## Architecture
+| Layer | Technologies |
+|---|---|
+| Frontend | React, Vite, React Router, Axios |
+| Styling | Tailwind CSS |
+| Backend | Node.js, Express |
+| Database | MongoDB Atlas, Mongoose |
+| Authentication | JWT, bcryptjs |
+| File uploads | Multer |
 
-### Backend Structure
+## 🚀 Getting Started
 
-`
-server/
-  src/
-    config/          # Database connection and JWT config
-    controllers/     # Request handlers (auth, items, claims)
-    middleware/      # Auth middleware, error handler
-    models/          # Mongoose models (User, Item, Claim)
-    routes/          # Express routes
-    services/        # API service for frontend
-    utils/           # Password hashing utility
-    app.js           # Express app configuration
-    server.js        # Entry point
-`
+### Prerequisites
 
-### Frontend Structure
+- [Node.js](https://nodejs.org/) and npm
+- A [MongoDB Atlas](https://www.mongodb.com/atlas) account or a MongoDB instance
+- [Git](https://git-scm.com/)
 
-`
-client/
-  src/
-    components/      # Reusable UI components (ItemCard)
-    pages/           # Page components (Landing, Auth, Browse, etc.)
-    layouts/         # Layout components (DefaultLayout with nav/footer)
-    context/         # Auth context for authentication state
-    services/        # API service layer
-    utils/           # Utility functions
-    App.jsx          # Main app with routing
-    main.jsx         # Entry point
-`
+### 1. Clone the repository
 
-### Database Models
+```bash
+git clone https://github.com/manojcodes93/findit-lost-and-found.git
+cd findit-lost-and-found
+```
 
-#### User
+### 2. Set up the backend
 
-- 
-ame: String, required
-- email: String, required, unique
-- password: String, required (hashed with bcryptjs)
-- createdAt: Date, default: Date.now
+```bash
+cd server
+npm install
+```
 
-#### Item
+Create `server/.env`:
 
-- 	itle: String, required
-- description: String
-- category: String
-- 	ype: Enum('lost', 'found'), required
-- location: String
-- imageUrl: String
-- status: Enum('active', 'resolved'), default: 'active'
-- eportedBy: ObjectId, ref: User
-- createdAt: Date, default: Date.now
-- updatedAt: Date, default: Date.now
+```env
+PORT=5000
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_secret_key
+CLIENT_URL=http://localhost:5173
+NODE_ENV=development
+```
 
-#### Claim
+| Variable | Purpose |
+|---|---|
+| `PORT` | Port for the API server |
+| `MONGO_URI` | MongoDB connection string |
+| `JWT_SECRET` | Secret used to sign tokens |
+| `CLIENT_URL` | Frontend origin |
+| `NODE_ENV` | Runtime environment |
 
-- item: ObjectId, ref: Item, required
-- claimant: ObjectId, ref: User, required
-- message: String
-- status: Enum('pending', 'accepted', 'rejected'), default: 'pending'
-- createdAt: Date, default: Date.now
+> ⚠️ Never commit your `.env` file.
 
-## API Endpoints
+Start the server:
+
+```bash
+npm run dev     # development
+npm start       # start script
+```
+
+### 3. Set up the frontend
+
+In a second terminal, from the project root:
+
+```bash
+cd client
+npm install
+npm run dev
+```
+
+Open the URL shown by Vite, usually `http://localhost:5173`.
+
+## 📡 API Reference
 
 ### Authentication
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/auth/register | Register a new user |
-| POST | /api/auth/login | Login user |
-| GET | /api/auth/me | Get current user profile (protected) |
+| Method | Endpoint | Description | Access |
+|---|---|---|---|
+| `POST` | `/api/auth/register` | Register a user | Public |
+| `POST` | `/api/auth/login` | Log in | Public |
+| `GET` | `/api/auth/me` | Get the current user | Protected |
 
 ### Items
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | /api/items | Get all items with optional filtering |
-| GET | /api/items/:id | Get item by ID |
-| POST | /api/items | Create new item (protected) |
-| PUT | /api/items/:id | Update item (owner only) |
-| DELETE | /api/items/:id | Delete item (owner only) |
+| Method | Endpoint | Description | Access |
+|---|---|---|---|
+| `GET` | `/api/items` | List items | Public |
+| `GET` | `/api/items/:id` | Get item details | Public |
+| `POST` | `/api/items` | Create a listing | Protected |
+| `PUT` | `/api/items/:id` | Update a listing | Owner |
+| `DELETE` | `/api/items/:id` | Delete a listing | Owner |
 
-### Claims
+Search and filter with query parameters:
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/claims | Submit a claim (protected) |
-| GET | /api/claims/my | Get user's submitted claims (protected) |
-| GET | /api/claims/received | Get claims received on user's found items (protected) |
-| PATCH | /api/claims/:id/status | Update claim status (owner only) |
+```http
+GET /api/items?type=lost&search=wallet
+```
 
-## Installation
+### Contact Requests
 
-1. **Clone the repository**
-2. **Backend**: cd server && npm install
-3. **Frontend**: cd client && npm install
-4. **Environment setup**: Create .env files in both server/ and client/ directories
+| Method | Endpoint | Description | Access |
+|---|---|---|---|
+| `POST` | `/api/claims` | Submit a request | Protected |
+| `GET` | `/api/claims/my` | View sent requests | Protected |
+| `GET` | `/api/claims/received` | View received requests | Protected |
+| `PATCH` | `/api/claims/:id/status` | Accept or reject a request | Listing owner |
 
-### Environment Variables
+## 🏗 Architecture
 
-#### Server (.env)
+```mermaid
+flowchart LR
+    A[React client] -->|Axios / REST| B[Express API]
+    B --> C[Controllers]
+    C --> D[Mongoose models]
+    D --> E[(MongoDB)]
+```
 
-`
-PORT=5000
-MONGO_URI=mongodb://localhost:27017/findit
-JWT_SECRET=your_jwt_secret_key
-CLIENT_URL=http://localhost:5173
-NODE_ENV=development
-`
+<details>
+<summary><b>Project structure</b> (main modules)</summary>
 
-#### Client (.env)
+```text
+findit-lost-and-found/
+├── client/
+│   ├── src/
+│   │   ├── components/     # ItemCard
+│   │   ├── context/        # AuthContext
+│   │   ├── layouts/
+│   │   ├── pages/          # Landing, Auth, Browse, ItemDetail, Dashboard
+│   │   ├── services/       # API client
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   └── package.json
+└── server/
+    ├── src/
+    │   ├── config/
+    │   ├── controllers/    # auth, item, claim
+    │   ├── middleware/     # auth, upload
+    │   ├── models/         # User, Item, Claim
+    │   ├── routes/
+    │   ├── services/
+    │   ├── utils/
+    │   └── app.js
+    ├── uploads/
+    ├── .env
+    └── package.json
+```
 
-`
-VITE_API_BASE_URL=http://localhost:5000
-`
+</details>
 
-## Running the Application
+## 🗄 Database Schema
 
-### Start the Backend
+| Model | Fields |
+|---|---|
+| **User** | `name`, `email`, `password`, `date` |
+| **Item** | `title`, `description`, `category`, `type` (lost/found), `location`, `imageUrl`, `reportedBy` → User, `date` |
+| **Claim** | `item` → Item, `user` → User, `phone`, `email`, `location`, `status` (pending/accepted/rejected), `date` |
 
-`ash
-cd server
-npm start
-# or for development:
-npm run dev
-`
+## ✅ Manual Test Checklist
 
-### Start the Frontend
+- [ ] Register a new account and log in
+- [ ] Stay logged in after a page refresh
+- [ ] Create a lost listing and a found listing
+- [ ] Upload an image and confirm it displays
+- [ ] Browse, search and filter listings
+- [ ] Open an item and verify its details
+- [ ] Submit a contact request
+- [ ] View the request as the listing owner
+- [ ] Accept or reject the request
 
-`ash
-cd client
-npm run dev
-# or build for production:
-npm run build
-`
+## 🗺 Roadmap
 
-## Testing
+The following are not part of the current implementation:
 
-Backend tests can be run using Jest and Supertest:
+- [ ] Email notifications for new contact requests
+- [ ] Real-time dashboard updates
+- [ ] Listing moderation and reporting
+- [ ] Automated ownership verification
+- [ ] Deployment and production hosting
 
-`ash
-cd server
-npm test
-`
+## 🤖 AI-Assisted Development
 
-Test coverage includes:
-- User registration and login
-- Invalid credentials handling
-- Item creation and retrieval
-- Search and filtering functionality
-- Claim submission
-- Claim authorization and authorization checks
+**Code0** was part of the development workflow for this assessment.
 
-## Known Limitations
+| Area | Details |
+|---|---|
+| Task | _TODO: where Code0 was used_ |
+| Assistance | _TODO: what it suggested or provided_ |
+| Verification | _TODO: what you reviewed and tested yourself_ |
+| Outcome | _TODO: what ended up in the project_ |
 
-- MongoDB must be running locally (or provide a valid MONGO_URI)
-- Email verification not implemented
-- Image upload not supported (image URL must be provided manually)
-- No real-time updates (claims require page refresh)
-- File upload/image processing not implemented
-- Dashboard claims management requires manual acceptance/rejection
+---
 
-## Code0 AI Development Tool Usage
+<div align="center">
 
-This section documents the actual development activities performed using Code0 AI tools:
+**FindIt** · Making lost things easier to find.
 
-1. **Project Initialization**: Created project directory structure, package.json files, and configuration files for both backend and frontend.
+[GitHub Repository](https://github.com/manojcodes93/findit-lost-and-found)
 
-2. **Backend Model Implementation**: Implemented Mongoose models for User, Item, and Claim with appropriate schemas, references, and validation.
-
-3. **Authentication System**: Built complete authentication flow including user registration, login, password hashing with bcryptjs, JWT token generation, and protected routes middleware.
-
-4. **API Development**: Created comprehensive REST APIs for items and claims with search, filtering, ownership validation, and claim status management.
-
-5. **Frontend Integration**: Built the complete React frontend with Vite, Tailwind CSS, and responsive design, connecting all pages to real backend APIs.
-
-(Additional activities can be documented here as development progresses.)
-
+</div>
